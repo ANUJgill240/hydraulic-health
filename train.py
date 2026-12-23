@@ -52,3 +52,11 @@ assert all(np.isfinite(float(v)) for v in metrics.values())
 payload = dict(metrics=metrics, options=options)
 (out / 'results.js').write_text('const results = ' + json.dumps(payload, allow_nan=False, default=float) + ';', encoding='utf8')
 print(metrics)
+
+# Serving artifact
+import joblib
+model = ExtraTreesClassifier(n_estimators=80, random_state=42).fit(x,y)
+bundle = (model, np.quantile(x,[0,1],axis=0))
+example = dict(features=np.median(x,axis=0).round(5).tolist())
+joblib.dump(bundle, "model.joblib", compress=3)
+Path("sample.json").write_text(json.dumps(example, indent=2), encoding="utf8")
