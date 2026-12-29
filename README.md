@@ -55,3 +55,7 @@ GitHub Actions validates the saved evaluation results, API responses, rejection 
 [UCI Machine Learning Repository](https://archive.ics.uci.edu/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Anuj · Developed with assistance from OpenAI Codex.
+
+## Further analysis
+
+[Which sensors matter on held-out cycles?](EXPERIMENT.md) · [Reproduce the experiment](experiment.py)
